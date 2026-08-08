@@ -39,6 +39,3 @@ movie-club-java/
 ├── .gitignore
 ├── LICENSE
 └── README.md
-mkdir -p out
-javac -d out src/main/java/com/movieclub/*.java
-java -cp out com.movieclub.Main
