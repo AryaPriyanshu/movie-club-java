@@ -1,0 +1,86 @@
+spring:
+  application:
+    name: movie-club-api
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/movieclub}
+    username: ${DB_USERNAME:priyanshuarya}
+    password: ${DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
+server:
+  port: 8080
+  forward-headers-strategy: framework
+  shutdown: graceful
+  compression:
+    enabled: true
+
+spring.lifecycle:
+  timeout-per-shutdown-phase: 20s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: when-authorized
+
+tmdb:
+  base-url: https://api.themoviedb.org/3
+  bearer-token: ${TMDB_BEARER_TOKEN:}
+  image-base-url: https://image.tmdb.org/t/p/w500
+
+movieclub:
+  jwt:
+    secret: ${MOVIECLUB_JWT_SECRET}
+    issuer: movie-club
+  auth:
+    cookie-name: ${AUTH_COOKIE_NAME:movieclub_session}
+    cookie-secure: ${AUTH_COOKIE_SECURE:false}
+    session-hours: ${AUTH_SESSION_HOURS:24}
+  rate-limit:
+    enabled: ${RATE_LIMIT_ENABLED:true}
+  http:
+    allowed-origins: ${MOVIECLUB_ALLOWED_ORIGINS:http://localhost:3000,http://127.0.0.1:3000}
+  websocket:
+    allowed-origins: ${MOVIECLUB_ALLOWED_ORIGINS:http://localhost:3000,http://127.0.0.1:3000}
+  stun:
+    urls: ${STUN_URLS:stun:stun.l.google.com:19302,stun:stun1.l.google.com:19302}
+  turn:
+    enabled: ${TURN_ENABLED:false}
+    urls: ${TURN_URLS:}
+    shared-secret: ${TURN_SHARED_SECRET:}
+    credential-minutes: ${TURN_CREDENTIAL_MINUTES:60}
+  public-base-url: ${MOVIECLUB_PUBLIC_BASE_URL:http://localhost:3000}
+  mail:
+    enabled: ${MAIL_ENABLED:false}
+    console-fallback: ${MAIL_CONSOLE_FALLBACK:true}
+    from: ${MAIL_FROM:}
+    smtp-host: ${MAIL_HOST:}
+    smtp-port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    starttls: ${MAIL_STARTTLS:true}
+    verification-hours: ${MAIL_VERIFICATION_HOURS:24}
+  watch-night:
+    live-window-hours: ${WATCH_NIGHT_LIVE_WINDOW_HOURS:6}
+
+gemini:
+  api-key: ${GEMINI_API_KEY:}
+  model: ${GEMINI_MODEL:gemini-3.5-flash-lite}
+
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} %-5level requestId=%X{requestId:-} %logger{36} - %msg%n"
